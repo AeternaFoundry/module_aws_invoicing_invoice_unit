@@ -14,5 +14,14 @@ resource "aws_invoicing_invoice_unit" "invoicing_invoice_units" {
       linked_accounts = rule.value.linked_accounts
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 

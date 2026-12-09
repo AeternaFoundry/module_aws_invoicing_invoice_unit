@@ -11,6 +11,10 @@ Optional:
     - tax_inheritance_disabled
     - rule (block):
         - linked_accounts (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -23,6 +27,11 @@ EOT
     rule = optional(list(object({
       linked_accounts = set(string)
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 
